@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeBattle – Coding Contest Entry Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <span class="logo-mark">&lt;/&gt;</span>
+          <span class="logo-text">CodeBattle</span>
+        </div>
+        <button id="closeSidebarBtn" class="close-sidebar-btn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-section="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-section="contest">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span>Contest</span>
+        </button>
+
+        <button class="nav-item" data-section="register">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+          <span>Register</span>
+        </button>
+
+        <button class="nav-item" data-section="leaderboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Leaderboard</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer-note">
+        <p>Season 2026</p>
+        <span>Individual Track</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <span class="topbar-welcome">Welcome to CodeBattle!</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search participants or sections..." aria-label="Search">
+          </div>
+
+          <span class="status-badge">
+            <span class="status-dot"></span>
+            Registration Open
+          </span>
+
+          <div class="profile-icon" title="Participant Profile" aria-label="Participant Profile">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- Search Hint Banner (shown when searching) -->
+        <div id="searchMessage" class="search-message hidden"></div>
+
+        <!-- 1. Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+          <div class="hero-header">
+            <h1>Welcome to the CodeBattle Arena!</h1>
+            <p class="subtitle">Show your coding skills, solve exciting challenges, and compete with fellow programmers.</p>
+          </div>
+
+          <!-- Statistics Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <p class="stat-label">Total Participants</p>
+              <h2 class="stat-value">250+</h2>
+              <span class="stat-note">Active coders enrolled</span>
+            </div>
+
+            <div class="stat-card">
+              <p class="stat-label">Coding Problems</p>
+              <h2 class="stat-value">20</h2>
+              <span class="stat-note">Curated algorithmic tasks</span>
+            </div>
+
+            <div class="stat-card">
+              <p class="stat-label">Contest Duration</p>
+              <h2 class="stat-value">3 Hours</h2>
+              <span class="stat-note">Timed coding round</span>
+            </div>
+          </div>
+
+          <!-- Featured Contest Card -->
+          <div class="card featured-contest-card">
+            <div class="featured-header">
+              <div>
+                <span class="card-tag">Featured Contest</span>
+                <h2>CodeBattle 2026</h2>
+              </div>
+              <span class="status-pill">Registration Open</span>
+            </div>
+
+            <p class="featured-description">
+              Compete solo in a structured 3-hour programming challenge designed to test problem-solving speed, code accuracy, and algorithmic thinking across multiple difficulty tiers.
+            </p>
+
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-label">Contest Name</span>
+                <span class="detail-value">CodeBattle 2026</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Type</span>
+                <span class="detail-value">Individual Coding Competition</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Languages</span>
+                <span class="detail-value">C, C++, Java, Python</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Difficulty</span>
+                <span class="detail-value">Beginner to Advanced</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value">3 Hours</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Status</span>
+                <span class="detail-value">Registration Open</span>
+              </div>
+            </div>
+
+            <div class="featured-actions">
+              <button id="joinContestBtn" class="btn-primary">Join the Contest</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Contest Section -->
+        <section id="contest" class="content-section">
+          <div class="section-header">
+            <h1>Contest Overview</h1>
+            <p class="subtitle">Review the official structure, supported languages, and benefits of CodeBattle 2026.</p>
+          </div>
+
+          <div class="contest-layout">
+            <div class="card">
+              <h2 class="card-title">Contest Information</h2>
+              <div class="info-list">
+                <div class="info-row">
+                  <span class="info-label">Contest Name</span>
+                  <span class="info-value">CodeBattle 2026</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Contest Type</span>
+                  <span class="info-value">Individual Competition</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Programming Languages</span>
+                  <span class="info-value">C, C++, Java, Python</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Duration</span>
+                  <span class="info-value">3 Hours</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Total Problems</span>
+                  <span class="info-value">20</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Difficulty Levels</span>
+                  <span class="info-value">Easy, Medium, Hard</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Why Participate?</h2>
+              <p class="why-intro">CodeBattle provides a focused environment to grow as a programmer.</p>
+              <ul class="benefits-list">
+                <li>
+                  <span class="benefit-bullet">01</span>
+                  <div>
+                    <strong>Improve programming skills.</strong>
+                    <p>Practice writing clean, efficient code under realistic time constraints.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="benefit-bullet">02</span>
+                  <div>
+                    <strong>Develop logical thinking.</strong>
+                    <p>Break down complex problems into structured, solvable steps.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="benefit-bullet">03</span>
+                  <div>
+                    <strong>Gain coding experience.</strong>
+                    <p>Benchmark your abilities alongside peers in a competitive contest setting.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Registration Section -->
+        <section id="register" class="content-section">
+          <div class="section-header">
+            <h1>Register for CodeBattle 2026</h1>
+            <p class="subtitle">Complete the entry form below to reserve your spot in the contest.</p>
+          </div>
+
+          <div class="card form-card">
+            <form id="registrationForm" novalidate>
+              <div class="form-group">
+                <label for="participantName">Name</label>
+                <input type="text" id="participantName" name="participantName" placeholder="Enter your full name">
+                <small id="nameError" class="error-text"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="programmingLanguage">Programming Language</label>
+                <select id="programmingLanguage" name="programmingLanguage">
+                  <option value="">-- Select a language --</option>
+                  <option value="C">C</option>
+                  <option value="C++">C++</option>
+                  <option value="Java">Java</option>
+                  <option value="Python">Python</option>
+                </select>
+                <small id="languageError" class="error-text"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="experienceLevel">Experience</label>
+                <select id="experienceLevel" name="experienceLevel">
+                  <option value="">-- Select experience level --</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <small id="experienceError" class="error-text"></small>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full">Register Now</button>
+
+              <div id="successMessage" class="success-banner hidden" role="status"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. Leaderboard Section -->
+        <section id="leaderboard" class="content-section">
+          <div class="section-header">
+            <h1>Leaderboard</h1>
+            <p class="subtitle">Current standings of top CodeBattle participants.</p>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Participant Name</th>
+                    <th>Programming Language</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                  <tr class="rank-top rank-1">
+                    <td><span class="rank-badge">1</span></td>
+                    <td>Aarav Sharma</td>
+                    <td>C++</td>
+                    <td>950</td>
+                  </tr>
+                  <tr class="rank-top rank-2">
+                    <td><span class="rank-badge">2</span></td>
+                    <td>Meera Nair</td>
+                    <td>Python</td>
+                    <td>910</td>
+                  </tr>
+                  <tr class="rank-top rank-3">
+                    <td><span class="rank-badge">3</span></td>
+                    <td>Rohan Verma</td>
+                    <td>Java</td>
+                    <td>875</td>
+                  </tr>
+                  <tr>
+                    <td><span class="rank-badge">4</span></td>
+                    <td>Ananya Iyer</td>
+                    <td>Python</td>
+                    <td>820</td>
+                  </tr>
+                  <tr>
+                    <td><span class="rank-badge">5</span></td>
+                    <td>Karthik Rao</td>
+                    <td>C</td>
+                    <td>790</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="noSearchResults" class="empty-table-msg hidden">No matching participants found.</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-brand">
+          <span class="logo-mark small">&lt;/&gt;</span>
+          <span class="footer-logo-text">CodeBattle</span>
+        </div>
+        <p class="footer-tagline">Where Coding Meets Competition.</p>
+        <p class="footer-copy">Copyright &copy; 2026 CodeBattle.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
